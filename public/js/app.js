@@ -154,31 +154,20 @@ window.findCounterRescue = function (productId) {
   }
   if (!source) return;
 
-  var wantedQty = Math.max(1, parseInt(cartQuantities[source.id] || 0, 10));
-  var candidates = allProducts.filter(function (p) {
-    var sellable = p.sellable != null ? p.sellable : p.stock;
-    return p.id != source.id && p.gstPercent === source.gstPercent &&
-      sellable >= wantedQty && (cartQuantities[p.id] || 0) + wantedQty <= sellable;
-  });
-
-  candidates.sort(function (a, b) {
-    var aCategory = a.category === source.category ? 0 : 1;
-    var bCategory = b.category === source.category ? 0 : 1;
-    if (aCategory !== bCategory) return aCategory - bCategory;
-    return Math.abs(Number(a.price) - Number(source.price)) - Math.abs(Number(b.price) - Number(source.price));
-  });
+  var wantedQty = window.ShopLedgerCounterRescue.normalizeQuantity(cartQuantities[source.id]);
+  var candidates = window.ShopLedgerCounterRescue.findCandidates(source, allProducts, wantedQty, cartQuantities);
 
   var panel = document.getElementById('counter-rescue');
   panel.hidden = false;
   if (!candidates.length) {
     panel.innerHTML = '<div class="rescue-heading">Counter Rescue <button type="button" class="rescue-close" onclick="document.getElementById(\'counter-rescue\').hidden=true">Close</button></div>' +
-      '<p>No in-stock item with the same GST slab can cover ' + wantedQty + ' unit(s) of ' + source.name + '. The original bill is unchanged.</p>';
+      '<p>No in-stock item with the same GST slab can cover ' + wantedQty + ' unit(s) of ' + window.ShopLedgerCounterRescue.escapeHtml(source.name) + '. The original bill is unchanged.</p>';
     return;
   }
 
   var html = '<div class="rescue-heading"><span>Counter Rescue <span class="rescue-tag">' + source.gstPercent + '% GST held</span></span>' +
     '<button type="button" class="rescue-close" onclick="document.getElementById(\'counter-rescue\').hidden=true">Close</button></div>' +
-    '<p>' + source.name + ' is unavailable. These swaps keep the same GST slab and cover ' + wantedQty + ' unit(s). Review with the customer:</p>' +
+    '<p>' + window.ShopLedgerCounterRescue.escapeHtml(source.name) + ' is unavailable. These swaps keep the same GST slab and cover ' + wantedQty + ' unit(s). Review with the customer:</p>' +
     '<div class="rescue-options">';
   for (var j = 0; j < Math.min(candidates.length, 4); j++) {
     var candidate = candidates[j];
@@ -186,16 +175,26 @@ window.findCounterRescue = function (productId) {
     var deltaText = priceDelta === 0 ? 'same line price' : (priceDelta > 0 ? '+' : '−') + fmtMoney(Math.abs(priceDelta)) + ' before GST/coupon';
     var sameCategory = candidate.category === source.category;
     var sellable = candidate.sellable != null ? candidate.sellable : candidate.stock;
-    html += '<div class="rescue-option"><div><strong>' + candidate.name + '</strong><span>' +
-      (sameCategory ? 'Same aisle' : candidate.category) + ' · ' + candidate.gstPercent + '% GST · ' + sellable + ' available · ' + deltaText +
-      '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="swapCounterItem(' + source.id + ', ' + candidate.id + ', ' + wantedQty + ')">Swap in</button></div>';
+    html += '<div class="rescue-option"><div><strong>' + window.ShopLedgerCounterRescue.escapeHtml(candidate.name) + '</strong><span>' +
+      (sameCategory ? 'Same aisle' : window.ShopLedgerCounterRescue.escapeHtml(candidate.category)) + ' · ' + candidate.gstPercent + '% GST · ' + sellable + ' available · ' + deltaText +
+      '</span></div><button type="button" class="btn btn-secondary btn-sm" aria-label="Swap in ' + window.ShopLedgerCounterRescue.escapeHtml(candidate.name) + '" onclick="swapCounterItem(' + source.id + ', ' + candidate.id + ', ' + wantedQty + ')">Swap in</button></div>';
   }
   panel.innerHTML = html + '</div>';
 };
 
 window.swapCounterItem = function (sourceId, candidateId, qty) {
-  cartQuantities[sourceId] = Math.max(0, Number(cartQuantities[sourceId] || 0) - qty);
-  cartQuantities[candidateId] = Number(cartQuantities[candidateId] || 0) + qty;
+  var source = null;
+  for (var i = 0; i < allProducts.length; i++) {
+    if (allProducts[i].id == sourceId) source = allProducts[i];
+  }
+
+  if (!window.ShopLedgerCounterRescue.isEligibleCandidate(source, allProducts, candidateId, qty, cartQuantities)) {
+    document.getElementById('counter-rescue').innerHTML =
+      '<div class="rescue-success">Stock or bill quantities changed. Recheck the current alternatives before swapping.</div>';
+    return;
+  }
+
+  cartQuantities = window.ShopLedgerCounterRescue.applySwap(cartQuantities, sourceId, candidateId, qty);
   renderCatalogTable();
   updateCartPreview();
   document.getElementById('counter-rescue').innerHTML =

@@ -11,7 +11,7 @@ npm start
 
 Open `http://localhost:3000`. The app uses `data/db.json` when present. That local file is ignored by Git. A clean checkout starts from the sanitized product-only `data/db.example.json` catalog.
 
-Run the built-in checks with `npm test`.
+Run the built-in test suite with `npm test`. It covers inventory, invoice pricing, and Counter Rescue candidate selection and draft swaps. GitHub Actions runs those tests plus browser-script syntax checks on pushes and pull requests to `main`.
 
 ## Live preview
 

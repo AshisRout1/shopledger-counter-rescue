@@ -17,7 +17,7 @@ Follow the existing CommonJS style (`require`, `module.exports`), two-space inde
 
 ## Testing Guidelines
 
-Use `node:test` and `node:assert/strict` for regression coverage. Name files `*.test.js`, keep fixtures in memory, and run `npm test` (or `node --test`) from the project root. Avoid reading or writing `data/db.json` from unit tests.
+Use `node:test` and `node:assert/strict` for regression coverage. Name files `*.test.js`, keep fixtures in memory, and run `npm test` (or `node --test`) from the project root. Avoid reading or writing `data/db.json` from unit tests. GitHub Actions repeats the suite on Node 24 and 26 and syntax-checks browser scripts.
 
 ## Commit & Pull Request Guidelines
 
