@@ -21,7 +21,7 @@ Use `node:test` and `node:assert/strict` for regression coverage. Name files `*.
 
 ## Commit & Pull Request Guidelines
 
-Git history is not available in this checkout, so no established commit-message convention could be confirmed. Use a short imperative summary, for example `Fix invoice GST calculation`. Pull requests should explain the behavior change, list verification performed, and include screenshots for visible UI changes. Call out any changes to `data/db.json` structure or business rules.
+The current history uses short, imperative summaries such as `Build Counter Rescue POS demo` and `Publish interactive Counter Rescue preview`. Keep commits focused and use the same style. Pull requests should explain the behavior change, list verification performed, and include screenshots for visible UI changes. Call out any changes to `data/db.json` structure or business rules.
 
 ## Security & Data Handling
 

@@ -15,6 +15,8 @@ Run the built-in checks with `npm test`.
 
 ## Live preview
 
-The Counter Rescue browser demo is published from `docs/` with GitHub Pages. It is an in-memory simulation: it collects no customer data and writes no orders. The full Node/Express app remains runnable locally; `render.yaml` describes an optional read-only Render service.
+The full Node/Express demo is live on Render: [shopledger-counter-rescue.onrender.com](https://shopledger-counter-rescue.onrender.com/). It runs with `SHOPLEDGER_DEMO_MODE=true` and a sanitized 12-SKU catalog. Demo mode blocks API writes other than pricing preview, so do not use it for real sales. Render's free instance can sleep while idle.
+
+The static Counter Rescue interaction is in `docs/index.html` as an in-memory simulation; it does not collect customer data or save orders.
 
 Do not commit `data/db.json`, customer records, credentials, or real transaction data. The admin export stays disabled unless an `ADMIN_KEY` environment variable is set.
