@@ -13,8 +13,8 @@ Open `http://localhost:3000`. The app uses `data/db.json` when present. That loc
 
 Run the built-in checks with `npm test`.
 
-## Public demo
+## Live preview
 
-The included `render.yaml` configures a read-only Render demo. It serves the product catalog and checkout price preview; order, cancellation, and settlement writes are blocked. The demo seed has no customer or order records. Render's free service filesystem is ephemeral, so it is not suitable for real POS transactions or persistent shop data.
+The Counter Rescue browser demo is published from `docs/` with GitHub Pages. It is an in-memory simulation: it collects no customer data and writes no orders. The full Node/Express app remains runnable locally; `render.yaml` describes an optional read-only Render service.
 
 Do not commit `data/db.json`, customer records, credentials, or real transaction data. The admin export stays disabled unless an `ADMIN_KEY` environment variable is set.

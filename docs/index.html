@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15251f">
+  <title>Counter Rescue — ShopLedger</title>
+  <style>
+    :root { color-scheme: light; --ink:#17251f; --muted:#6e7a72; --line:#e3e8e1; --paper:#fbfaf6; --green:#245b43; --lime:#d4ee8a; --orange:#e78b51; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .top { background:#15251f; color:#f8f7f1; padding:16px 24px; }
+    .top-inner { max-width:1160px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.02em; }
+    .brand-mark { width:35px; height:35px; display:grid; place-items:center; border-radius:10px; background:var(--lime); color:#15251f; font-weight:900; }
+    .brand small { display:block; color:#aebbb2; font-size:11px; font-weight:500; letter-spacing:.04em; }
+    .live { border:1px solid #466353; border-radius:20px; padding:5px 10px; color:#cfe6a0; font-size:12px; }
+    main { width:min(1160px, calc(100% - 32px)); margin:38px auto; }
+    .intro { display:flex; align-items:end; justify-content:space-between; gap:28px; margin-bottom:24px; }
+    .eyebrow { color:var(--green); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:8px 0; max-width:640px; font-size:clamp(30px,5vw,48px); line-height:1.06; letter-spacing:-.055em; }
+    .intro p { max-width:650px; margin:0; color:var(--muted); }
+    .demo-note { max-width:240px; color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(310px,.8fr); gap:18px; align-items:start; }
+    .card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 8px 24px #2135230b; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 20px; border-bottom:1px solid var(--line); }
+    h2 { margin:0; font-size:16px; letter-spacing:-.02em; }
+    .card-head p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .pill { display:inline-flex; align-items:center; border-radius:20px; padding:4px 9px; background:#f6eadf; color:#9b532d; font-size:11px; font-weight:700; white-space:nowrap; }
+    .product-list { padding:4px 20px; }
+    .product { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; padding:15px 0; border-bottom:1px solid #edf0eb; }
+    .product:last-child { border:0; }
+    .product strong { display:block; font-size:14px; }
+    .product small { color:var(--muted); }
+    .product-price { text-align:right; font-weight:750; }
+    .stock-out { color:#a94a3f; font-size:11px; font-weight:750; }
+    .action { border:0; border-radius:8px; padding:9px 12px; background:var(--green); color:white; font:inherit; font-size:12px; font-weight:750; cursor:pointer; }
+    .action:hover { background:#174631; }
+    .action:focus-visible, select:focus-visible { outline:3px solid #efae75; outline-offset:2px; }
+    .rescue { margin:0 20px 18px; padding:14px; border:1px solid #d5e2b7; border-radius:12px; background:#f7faef; }
+    .rescue[hidden] { display:none; }
+    .rescue-title { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:800; }
+    .slab { color:#3b642e; background:#e6f0d1; border-radius:15px; padding:3px 8px; font-size:10px; }
+    .rescue p { margin:6px 0 10px; color:var(--muted); font-size:12px; }
+    .choice { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #e4ead7; }
+    .choice strong { display:block; font-size:12px; }
+    .choice small { display:block; color:var(--muted); font-size:11px; }
+    .action.secondary { border:1px solid #b6c4a2; background:white; color:var(--green); }
+    .action.secondary:hover { background:#eef4e4; }
+    .basket { padding:18px 20px; }
+    .basket-label { color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .basket-line { display:flex; justify-content:space-between; gap:14px; margin:13px 0 4px; font-size:13px; }
+    .basket-line strong { text-align:right; white-space:nowrap; }
+    .basket-meta { color:var(--muted); font-size:11px; }
+    .qty-row { display:flex; align-items:center; justify-content:space-between; margin:17px 0; padding:11px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; }
+    select { border:1px solid #d6ddd2; border-radius:7px; padding:6px 8px; background:white; color:var(--ink); font:inherit; }
+    .total-line { display:flex; justify-content:space-between; padding:5px 0; color:#546158; font-size:12px; }
+    .total-line.grand { margin-top:8px; padding-top:12px; border-top:1px solid var(--line); color:var(--ink); font-size:16px; font-weight:850; }
+    .tax-note { margin-top:14px; border-radius:9px; padding:9px 10px; background:#f4f7ef; color:#4f6642; font-size:11px; }
+    .swap-msg { min-height:19px; margin:12px 0 0; color:var(--green); font-size:12px; font-weight:700; }
+    footer { max-width:1160px; margin:20px auto 34px; padding:0 16px; color:#808a81; font-size:11px; }
+    @media (max-width:760px) { main { margin-top:26px; } .intro { display:block; } .demo-note { margin-top:12px; } .grid { grid-template-columns:1fr; } .top-inner { align-items:start; } .live { margin-top:5px; } }
+    @media (max-width:420px) { .product { grid-template-columns:1fr; } .product-price { text-align:left; } .product .action { width:100%; } .choice { grid-template-columns:1fr; } .choice .action { justify-self:start; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark">SL</span><span>ShopLedger<small>COUNTER RESCUE</small></span></div>
+      <span class="live">● Live interactive demo</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">A calmer checkout when stock runs out</div>
+        <h1>Stockout? Keep the sale moving.</h1>
+        <p>Counter Rescue helps a cashier find an available alternative without quietly changing the GST slab. The customer sees the price difference, and the cashier chooses whether to swap.</p>
+      </div>
+      <div class="demo-note">This is a browser-only product demo with a fictional catalog. No orders, customer records, or payment details are collected.</div>
+    </section>
+
+    <section class="grid" aria-label="Counter Rescue demo">
+      <article class="card">
+        <div class="card-head"><div><h2>Staples shelf</h2><p>One item is unavailable at the counter.</p></div><span class="pill">1 stockout</span></div>
+        <div class="product">
+          <div><strong id="source-name">Organic Kolhapuri Jaggery 1kg</strong><small>HSN 1701 · <span id="source-gst">5% GST</span></small></div>
+          <div class="product-price"><span class="stock-out">Out of stock</span><br>₹85.00</div>
+          <button class="action" id="find-swaps" type="button">Find same-slab swaps</button>
+        </div>
+        <div class="product">
+          <div><strong>Kolhapuri Thick Poha 500g</strong><small>HSN 1104 · 5% GST · 35 available</small></div>
+          <div class="product-price">₹48.00</div>
+        </div>
+        <div class="product">
+          <div><strong>Unpolished Toor Dal 1kg</strong><small>HSN 0713 · 5% GST · 28 available</small></div>
+          <div class="product-price">₹165.00</div>
+        </div>
+        <div class="rescue" id="rescue-panel" aria-live="polite" hidden></div>
+      </article>
+
+      <aside class="card" aria-label="Draft bill preview">
+        <div class="card-head"><div><h2>Draft bill</h2><p>Nothing is committed in this demo.</p></div><span class="pill" style="background:#e8f1df;color:#3b642e">5% GST held</span></div>
+        <div class="basket">
+          <div class="basket-label">Current item</div>
+          <div class="basket-line"><span id="basket-name">Organic Kolhapuri Jaggery 1kg</span><strong id="basket-subtotal">₹85.00</strong></div>
+          <div class="basket-meta" id="basket-meta">1 unit · HSN 1701 · 5% GST</div>
+          <div class="qty-row"><label for="quantity">Requested quantity</label><select id="quantity" aria-label="Requested quantity"><option value="1">1 unit</option><option value="2">2 units</option><option value="3">3 units</option></select></div>
+          <div class="total-line"><span>Subtotal</span><strong id="subtotal">₹85.00</strong></div>
+          <div class="total-line"><span>GST at 5%</span><strong id="tax">₹4.25</strong></div>
+          <div class="total-line grand"><span>New payable</span><strong id="total">₹89.25</strong></div>
+          <div class="tax-note">The alternative keeps the same GST percentage. A real checkout still recalculates its own coupons and final totals.</div>
+          <div class="swap-msg" id="swap-message" role="status"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer>ShopLedger · Fictional demo catalog · GST shown for feature illustration, not tax advice.</footer>
+  <script>
+    (function () {
+      var source = { name: 'Organic Kolhapuri Jaggery 1kg', price: 85, gst: 5, hsn: '1701', category: 'Staples & Grains' };
+      var products = [
+        { name: 'Kolhapuri Thick Poha 500g', price: 48, gst: 5, hsn: '1104', category: 'Staples & Grains', stock: 35 },
+        { name: 'Unpolished Toor Dal 1kg', price: 165, gst: 5, hsn: '0713', category: 'Staples & Grains', stock: 28 },
+        { name: 'Indrayani Basmati Rice 5kg', price: 640, gst: 5, hsn: '1006', category: 'Staples & Grains', stock: 16 }
+      ];
+      var selected = source;
+      var qty = 1;
+      var money = function (n) { return '₹' + Number(n).toFixed(2); };
+
+      function updateBill(message) {
+        var subtotal = selected.price * qty;
+        var tax = Math.round(subtotal * selected.gst) / 100;
+        document.getElementById('basket-name').textContent = selected.name;
+        document.getElementById('basket-subtotal').textContent = money(subtotal);
+        document.getElementById('basket-meta').textContent = qty + (qty === 1 ? ' unit' : ' units') + ' · HSN ' + selected.hsn + ' · ' + selected.gst + '% GST';
+        document.getElementById('subtotal').textContent = money(subtotal);
+        document.getElementById('tax').textContent = money(tax);
+        document.getElementById('total').textContent = money(subtotal + tax);
+        document.getElementById('swap-message').textContent = message || '';
+      }
+
+      function showAlternatives() {
+        qty = Number(document.getElementById('quantity').value);
+        var choices = products.filter(function (p) { return p.gst === source.gst && p.stock >= qty; });
+        choices.sort(function (a, b) {
+          var categoryScore = (a.category === source.category ? 0 : 1) - (b.category === source.category ? 0 : 1);
+          return categoryScore || Math.abs(a.price - source.price) - Math.abs(b.price - source.price);
+        });
+        var panel = document.getElementById('rescue-panel');
+        panel.hidden = false;
+        var html = '<div class="rescue-title"><span>Counter Rescue <span class="slab">' + source.gst + '% GST held</span></span></div>' +
+          '<p>Same GST slab, enough sellable stock, and same aisle first. Review the item and price with the customer.</p>';
+        for (var i = 0; i < choices.length; i++) {
+          var product = choices[i];
+          var delta = (product.price - source.price) * qty;
+          var deltaLabel = delta === 0 ? 'same price' : (delta > 0 ? '+' : '−') + money(Math.abs(delta)) + ' before GST/coupon';
+          html += '<div class="choice"><div><strong>' + product.name + '</strong><small>' + product.category + ' · HSN ' + product.hsn + ' · ' + product.gst + '% GST · ' + product.stock + ' available · ' + deltaLabel + '</small></div>' +
+            '<button class="action secondary" type="button" data-product="' + i + '">Swap in</button></div>';
+        }
+        panel.innerHTML = html;
+        var buttons = panel.querySelectorAll('[data-product]');
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].addEventListener('click', function () {
+            selected = choices[Number(this.getAttribute('data-product'))];
+            updateBill('Swap is in the draft bill. Confirm it with the customer before checkout.');
+          });
+        }
+      }
+
+      document.getElementById('find-swaps').addEventListener('click', showAlternatives);
+      document.getElementById('quantity').addEventListener('change', function () {
+        qty = Number(this.value);
+        if (!document.getElementById('rescue-panel').hidden) showAlternatives();
+        else updateBill('');
+      });
+    }());
+  </script>
+</body>
+</html>
