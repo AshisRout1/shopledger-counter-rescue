@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shopledger-counter-rescue
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/products
+    envVars:
+      - key: SHOPLEDGER_DEMO_MODE
+        value: "true"
+      - key: NODE_ENV
+        value: production
