@@ -411,24 +411,24 @@
     <header class="help-chat-header">
       <div>
         <strong>ShopLedger Helper</strong>
-        <span>Quick guide · runs in this browser</span>
+        <span>Order assistant · quick help</span>
       </div>
       <button type="button" id="help-chat-close" class="help-chat-close" aria-label="Close help chat">×</button>
     </header>
     <div class="help-chat-messages" id="help-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
-      <p class="help-chat-bubble bot">Hi! I can guide you through orders, GST and coupons, Khata, invoices, inventory, and Counter Rescue. What do you need?</p>
+      <p class="help-chat-bubble bot">Hi! I can help place an order. Try “order 2 Indrayani Basmati Rice 5kg”. I’ll show the checkout total and wait for your confirmation before changing stock or Khata.</p>
     </div>
     <div class="help-chat-prompts" aria-label="Suggested questions">
-      <button type="button" data-question="How do I place an order?">Place an order</button>
+      <button type="button" data-question="order">Start an order</button>
       <button type="button" data-question="How does GST and the total work?">GST &amp; totals</button>
       <button type="button" data-question="How does Counter Rescue work?">Stock rescue</button>
     </div>
     <form class="help-chat-form" id="help-chat-form">
       <label class="sr-only" for="help-chat-input">Ask ShopLedger Helper</label>
-      <input id="help-chat-input" type="text" maxlength="240" placeholder="Ask how to use ShopLedger…" autocomplete="off" required>
+      <input id="help-chat-input" type="text" maxlength="240" placeholder="Order 2 rice, coupon SAVE10, or ask a question…" autocomplete="off" required>
       <button type="submit">Send</button>
     </form>
-    <p class="help-chat-note">Guidance only. It can’t view or change your orders or customer records.</p>
+    <p class="help-chat-note">You’ll review and confirm every order before stock or Khata is changed.</p>
   </section>
 
   <script src="js/counter-rescue.js"></script>

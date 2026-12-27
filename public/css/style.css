@@ -875,6 +875,10 @@ body {
 .help-chat-form { display: flex; gap: 8px; padding: 10px 12px; }
 .help-chat-form input { min-width: 0; flex: 1; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; font-size: 13px; }
 .help-chat-form button { padding: 8px 12px; border: 0; border-radius: 7px; background: #2563eb; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.help-chat-action { align-self: flex-start; max-width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #334155; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.help-chat-action.primary { border-color: #2563eb; background: #2563eb; color: #fff; }
+.help-chat-action:disabled { opacity: 0.55; cursor: wait; }
+.help-chat-invoice-link { align-self: flex-start; color: #1d4ed8; font-size: 12px; font-weight: 700; }
 .help-chat-note { margin: 0; padding: 0 12px 11px; color: #64748b; font-size: 10px; }
 .help-chat button:focus-visible, .help-chat input:focus-visible, .help-chat-launcher:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
