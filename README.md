@@ -19,4 +19,8 @@ The full Node/Express demo is live on Render: [shopledger-counter-rescue.onrende
 
 The static Counter Rescue interaction is in `docs/index.html` as an in-memory simulation; it does not collect customer data or save orders.
 
+## Build challenge evidence
+
+The [Codex evidence pack](docs/evidence-pack.md) maps the project to the challenge's eight stages, lists the repository and live links, and records model disclosure and known limits.
+
 Do not commit `data/db.json`, customer records, credentials, or real transaction data. The admin export stays disabled unless an `ADMIN_KEY` environment variable is set.
