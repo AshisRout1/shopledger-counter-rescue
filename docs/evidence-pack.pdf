@@ -1,0 +1,159 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3231 >>
+stream
+0 0.62 0.52 rg 0 780 612 12 re f
+0.055 0.105 0.21 rg 0 644 612 136 re f
+0.48 0.91 0.82 rg BT /F2 10 Tf 48 739 Td (CODEX EVIDENCE PACK) Tj ET
+1 1 1 rg BT /F2 27 Tf 48 708 Td (Counter Rescue) Tj ET
+0.83 0.88 0.96 rg BT /F1 11 Tf 48 684 Td (A cashier-safe response to out-of-stock products) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 614 Td (Submission artifacts) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 591 Td (Public repository, commit history, AGENTS.md, automated tests, live URL, runnable setup) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 578 Td (instructions, and this evidence pack are included.) Tj ET
+0.14 0.36 0.88 rg BT /F1 8.7 Tf 48 562 Td (Repository: https://github.com/AshisRout1/shopledger-counter-rescue) Tj ET
+0.14 0.36 0.88 rg BT /F1 8.7 Tf 48 546 Td (Live app: https://shopledger-counter-rescue.onrender.com/) Tj ET
+0.35 0.4 0.47 rg BT /F1 8.7 Tf 48 530 Td (Run locally: npm install && npm start | default URL: http://localhost:3000) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 514 Td (Problem and outcome) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 491 Td (A cashier can lose a sale when a requested item is out of stock. A careless substitute can) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 478 Td (have a different GST rate or price. Counter Rescue proposes in-stock alternatives with the) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 465 Td (same GST percentage, prefers the same category and closest unit price, and shows the price) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 452 Td (difference before selection. The cashier remains in control and confirms the substitution) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 439 Td (with the customer.) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 423 Td (Lifecycle evidence) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 400 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 400 Td (1. UNDERSTAND) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 387 Td (Traced the stockout journey through public/, routes/products.js, and lib/inventory.js.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 375 Td (Identified availability, GST slab, and price as the core constraints.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 360 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 360 Td (2. PLAN) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 347 Td (Acceptance checks: same GST rate, enough unreserved stock, same-category-first ranking,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 335 Td (price difference shown before selection, stale choices rejected, and unchanged draft when no) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 323 Td (valid candidate exists.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 308 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 308 Td (3. BUILD) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 295 Td (Implemented selection rules in public/js/counter-rescue.js, loaded by public/index.html and) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 283 Td (used by public/js/app.js. The UI rechecks stock, escapes product text, and gives swap) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 271 Td (controls product-specific accessible labels.) Tj ET
+0.82 0.85 0.89 RG 0.7 w 48 38 m 564 38 l S
+0.35 0.4 0.47 rg BT /F1 7.5 Tf 48 23 Td (COUNTER RESCUE | CODEX BUILD CHALLENGE EVIDENCE) Tj ET
+0.35 0.4 0.47 rg BT /F2 8 Tf 544 23 Td (1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4448 >>
+stream
+0 0.62 0.52 rg 0 780 612 12 re f
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 744 Td (Lifecycle evidence \(continued\)) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 721 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 721 Td (4. TEST) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 708 Td (test/counter-rescue.test.js covers safe text, same-GST filtering, exact stock boundaries,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 696 Td (cart capacity, ranking, empty results, stale choices, and non-mutating draft transfer. The) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 684 Td (suite passed 16 tests on Node 24.21.0; browser scripts passed node --check. CI runs Node 24) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 672 Td (and 26.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 657 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 657 Td (5. REVIEW) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 644 Td (Tests use in-memory fixtures and do not read or write data/db.json. No dependency was added.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 632 Td (Demo mode uses sanitized sample data and blocks API writes other than pricing preview.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 620 Td (Browser rendering and assistive-technology flows still need end-to-end coverage.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 605 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 605 Td (6. DOCUMENT) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 592 Td (README.md covers setup, tests, demo behavior, and data handling. AGENTS.md gives repository) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 580 Td (contributor guidance. This pack maps the project to required stages, evidence, model) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 568 Td (disclosure, and limits.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 553 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 553 Td (7. SHIP) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 540 Td (Published the source and commit history on GitHub. Render deployed commit ce49142 and) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 528 Td (reported it Live; the public POS page loaded with the sample catalog and billing controls.) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 516 Td (The free-tier service may sleep while idle.) Tj ET
+0 0.62 0.52 rg BT /F2 10 Tf 50 501 Td (>) Tj ET
+0.055 0.105 0.21 rg BT /F2 9.2 Tf 65 501 Td (8. AUTOMATE) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 488 Td (.github/workflows/test.yml runs npm test and browser-script syntax checks on pushes and pull) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.9 Tf 63 476 Td (requests to main, with Node 24 and 26. Render deployment status is visible in its dashboard.) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 461 Td (Judging evidence) Tj ET
+0.055 0.105 0.21 rg BT /F2 9 Tf 48 438 Td (Lifecycle coverage and depth) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 425 Td (The eight stages connect a cashier problem to acceptance checks, shared decision logic, tests,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 413.5 Td (review, documentation, deployment, and CI.) Tj ET
+0.055 0.105 0.21 rg BT /F2 9 Tf 48 399.0 Td (Codex capability use and fit) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 386.0 Td (Codex inspected the project, implemented and tested the decision module, updated documentation,) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 374.5 Td (and checked GitHub and Render state.) Tj ET
+0.055 0.105 0.21 rg BT /F2 9 Tf 48 360.0 Td (Model and reasoning-effort discipline) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 347.0 Td (Work used Codex with the GPT-6 model family. Numeric reasoning-effort setting and token count) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 335.5 Td (were not exposed in available session evidence; neither is claimed.) Tj ET
+0.055 0.105 0.21 rg BT /F2 9 Tf 48 321.0 Td (Working result and craft) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 308.0 Td (Public Git history, AGENTS.md, in-memory unit fixtures, runnable setup, demo-safe behavior, and) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 296.5 Td (a live Render URL are provided.) Tj ET
+0.055 0.105 0.21 rg BT /F2 9 Tf 48 282.0 Td (Problem worth solving and originality) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 269.0 Td (Counter Rescue addresses a real checkout interruption while making tax compatibility, price) Tj ET
+0.12 0.16 0.23 rg BT /F1 8.6 Tf 52 257.5 Td (impact, and customer choice explicit.) Tj ET
+0.82 0.85 0.89 RG 0.7 w 48 38 m 564 38 l S
+0.35 0.4 0.47 rg BT /F1 7.5 Tf 48 23 Td (COUNTER RESCUE | CODEX BUILD CHALLENGE EVIDENCE) Tj ET
+0.35 0.4 0.47 rg BT /F2 8 Tf 544 23 Td (2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2350 >>
+stream
+0 0.62 0.52 rg 0 780 612 12 re f
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 744 Td (Project details and limitations) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 721 Td (Technology: Node.js, Express, browser JavaScript, and the built-in node:test runner. No) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 708 Td (new runtime or test dependency was added for Counter Rescue.) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 692 Td (The public Render service runs with SHOPLEDGER_DEMO_MODE=true and a sanitized 12-SKU) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 679 Td (catalog. It is a review demo, not a production POS; demo mode blocks API writes other than) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 666 Td (pricing preview. No customer records, credentials, or real transaction data are included) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 653 Td (in the public sample catalog.) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 637 Td (The shared selection and swap rules have automated unit coverage. Browser rendering,) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 624 Td (keyboard navigation, and screen-reader flows do not yet have end-to-end tests.) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 611 Td (docs/index.html is a separate simplified in-memory illustration. No claim is made that the) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 598 Td (service is suitable for production accounting or GST compliance.) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 582 Td (Evidence boundaries) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 559 Td (This is a project-level evidence summary, not a transcript export. It does not claim to) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 546 Td (include every chat message, response, timestamp, token count, or hidden runtime setting.) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 533 Td (It records the model family and capabilities visible from available session and repository) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 520 Td (evidence; unavailable metrics are left unclaimed.) Tj ET
+0.055 0.105 0.21 rg BT /F2 15 Tf 48 504 Td (Challenge stage names) Tj ET
+0.12 0.16 0.23 rg BT /F1 9.3 Tf 48 481 Td (Understand | Plan | Build | Test | Review | Document | Ship | Automate) Tj ET
+0.82 0.85 0.89 RG 0.7 w 48 38 m 564 38 l S
+0.35 0.4 0.47 rg BT /F1 7.5 Tf 48 23 Td (COUNTER RESCUE | CODEX BUILD CHALLENGE EVIDENCE) Tj ET
+0.35 0.4 0.47 rg BT /F2 8 Tf 544 23 Td (3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000000279 00000 n 
+0000003562 00000 n 
+0000003698 00000 n 
+0000008198 00000 n 
+0000008334 00000 n 
+0000010736 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+10873
+%%EOF

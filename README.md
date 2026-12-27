@@ -21,6 +21,6 @@ The static Counter Rescue interaction is in `docs/index.html` as an in-memory si
 
 ## Build challenge evidence
 
-The [Codex evidence pack](docs/evidence-pack.md) maps the project to the challenge's eight stages, lists the repository and live links, and records model disclosure and known limits.
+The [Codex evidence pack](docs/evidence-pack.md) maps the project to the challenge's eight stages, lists the repository and live links, and records model disclosure and known limits. A [PDF copy for the submission form](docs/evidence-pack.pdf) is included too.
 
 Do not commit `data/db.json`, customer records, credentials, or real transaction data. The admin export stays disabled unless an `ADMIN_KEY` environment variable is set.
